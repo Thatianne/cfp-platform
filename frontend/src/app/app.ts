@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { NxWelcome } from './nx-welcome';
+import { TalkSubmission } from './talk-submission';
 
 @Component({
-  imports: [NxWelcome, RouterModule],
+  imports: [TalkSubmission, RouterModule],
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.css',
