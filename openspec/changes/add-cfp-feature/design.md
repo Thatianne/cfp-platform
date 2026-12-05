@@ -4,7 +4,7 @@
 
 Consulte `proposal.md` para a motivação e `specs/talk-submission/spec.md` para o contrato observável. O workspace Nx possui `frontend/`, `api/` e `shared-types/`; o alias `@cfp-platform/shared-types` já aponta para a biblioteca compartilhada. A interface `SpeakerDTO` define `id`, `name`, `email`, `talkTitle` e `isGDE`.
 
-O Angular declarado no workspace é 22.2, e o projeto frontend usa o executor de testes Angular baseado em Vitest. A API já tem testes Jest e usa um `ValidationPipe` ainda não configurado globalmente.
+O Angular declarado no workspace é 22.2 (`~22.2.0`), e o Nx está na versão 24.1.1. O projeto frontend usa o executor de testes Angular baseado em Vitest. A API já tem testes Jest e usa um `ValidationPipe` ainda não configurado globalmente.
 
 ## Goals / Non-Goals
 
@@ -12,7 +12,7 @@ O Angular declarado no workspace é 22.2, e o projeto frontend usa o executor de
 
 - Adicionar submissão de palestra integrada do formulário Angular ao endpoint NestJS.
 - Manter o formato compartilhado de resposta conforme `SpeakerDTO`, com validação explícita do corpo de entrada.
-- Cumprir o requisito de Angular 21, Signals, WAI-ARIA e testes Jest em frontend e backend.
+- Cumprir o requisito de Angular 22, Signals, WAI-ARIA e testes Jest em frontend e backend.
 
 **Non-Goals:**
 
@@ -44,7 +44,7 @@ As submissões válidas serão mantidas por um serviço da API em memória duran
 
 ### Versões e testes
 
-Antes do desenvolvimento do formulário, a toolchain Angular deve ser alinhada à versão 21 exigida, incluindo dependências relacionadas e lockfile, após verificar compatibilidade com Nx 24. O alvo de testes do frontend deve usar Jest em vez do executor atual baseado em Vitest; pode ser necessário configurar um ambiente/preset compatível com Angular 21. A API mantém Jest.
+Angular 22 é um requisito fixo, e as dependências do workspace já declaram a versão `~22.2.0`. Antes do desenvolvimento do formulário, verificar a compatibilidade da combinação atual com Nx 24.1.1 e ajustar dependências relacionadas somente se houver incompatibilidade comprovada, mantendo Angular 22. O alvo de testes do frontend deve usar Jest em vez do executor atual baseado em Vitest; pode ser necessário configurar um ambiente/preset compatível com Angular 22. A API mantém Jest.
 
 Os testes do backend devem executar a validação do corpo por um `ValidationPipe` configurado e comprovar `BadRequestException`/status 400 para payload inválido, além de cobrir uma submissão válida. Os testes do Angular devem confirmar o Signal no estado inicial e que o botão começa desabilitado; também devem cobrir habilitação com dados válidos e bloqueio durante envio.
 
@@ -53,13 +53,13 @@ Os testes do backend devem executar a validação do corpo por um `ValidationPip
 ## Risks / Trade-offs
 
 - **[Submissões desaparecem quando a API reinicia]** → Documentar esse limite como comportamento previsto; persistência durável fica fora deste escopo.
-- **[Angular 21 pode não ser compatível com a combinação atual de Nx e dependências]** → Verificar a matriz de compatibilidade antes de alterar versões e alinhar o conjunto Angular/Nx necessário como uma tarefa explícita.
+- **[Angular 22 pode não ser compatível com a combinação atual de Nx e dependências]** → Verificar a matriz de compatibilidade antes da implementação; qualquer ajuste deve preservar Angular 22.
 - **[Jest não está atualmente configurado no frontend]** → Adicionar a configuração/preset e o ambiente de teste Angular compatíveis antes de escrever os testes; não presumir que o executor Vitest existente atende ao requisito.
 - **[A interface compartilhada inclui `id`, ausente na entrada]** → Tratar a entrada como payload de criação sem `id` e usar `SpeakerDTO` na resposta e nos limites compartilhados, com a classe de validação do backend alinhada aos campos de entrada.
 
 ## Migration Plan
 
-1. Verificar e alinhar a toolchain Angular à versão 21 e configurar o alvo Jest do frontend.
+1. Confirmar a compatibilidade da toolchain Angular 22 (`~22.2.0`) com Nx 24.1.1, ajustar dependências apenas se necessário sem mudar a versão major do Angular e configurar o alvo Jest do frontend.
 2. Implementar a validação e o endpoint da API, depois conectar o formulário standalone ao contrato compartilhado.
 3. Executar os testes Jest direcionados e as verificações de build dos projetos afetados.
 

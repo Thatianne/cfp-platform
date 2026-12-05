@@ -2,7 +2,7 @@
 
 ## 1. Alinhamento da toolchain
 
-- [ ] 1.1 Alinhar as dependências Angular do workspace à versão 21 e confirmar compatibilidade com Nx; verificar as versões instaladas e executar `npx nx build frontend`.
+- [ ] 1.1 Confirmar que o frontend usa Angular 22 (`~22.2.0`) e verificar a compatibilidade com Nx 24.1.1; ajustar dependências somente se necessário, sem mudar a versão major do Angular, e executar `npx nx build frontend`.
 - [ ] 1.2 Substituir a configuração de testes Vitest do frontend por Jest e adaptar o teste inicial existente se necessário; verificar com `npx nx test frontend --runInBand`.
 
 ## 2. API de submissão

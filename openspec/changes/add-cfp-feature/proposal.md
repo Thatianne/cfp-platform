@@ -10,7 +10,7 @@ O workspace ainda contém apenas a estrutura inicial do Nx, sem um fluxo para pa
 - Adicionar um endpoint NestJS de submissão que valida estritamente o corpo recebido com `class-validator` e rejeita payloads inválidos com `400 Bad Request`.
 - Integrar frontend e API ao `SpeakerDTO` exportado por `shared-types`.
 - Incluir testes Jest para rejeição de payload inválido na API e para estado inicial do Signal e bloqueio do botão de envio no Angular.
-- Alinhar a implementação à versão Angular 21 exigida; o workspace atualmente declara Angular 22, então a compatibilidade das dependências deve ser tratada antes da implementação.
+- Usar Angular 22 no frontend; o workspace já declara as dependências Angular como `~22.2.0`. Antes da implementação, confirmar a compatibilidade da combinação atual com Nx 24.1.1 e ajustar dependências relacionadas somente se necessário, mantendo Angular 22.
 
 ## Capabilities
 
