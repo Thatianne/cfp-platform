@@ -7,8 +7,8 @@
 
 ## 2. API de submissão
 
-- [ ] 2.1 Criar o DTO de entrada com validações `class-validator`, rejeitar propriedades extras e conectar o corpo `@Body()` ao endpoint NestJS; adicionar testes Jest que comprovem status 400 para campos ausentes, formato/tipos inválidos e propriedades não permitidas; verificar com `npx nx test api --runInBand`.
-- [ ] 2.2 Implementar o serviço em memória e a resposta `SpeakerDTO` com identificador atribuído pela API; adicionar testes Jest para submissão válida e verificar novamente com `npx nx test api --runInBand`.
+- [x] 2.1 Criar o DTO de entrada com validações `class-validator`, rejeitar propriedades extras e conectar o corpo `@Body()` ao endpoint NestJS; adicionar testes Jest que comprovem status 400 para campos ausentes, formato/tipos inválidos e propriedades não permitidas; verificar com `npx nx test api --runInBand`.
+- [x] 2.2 Implementar o serviço em memória e a resposta `SpeakerDTO` com identificador atribuído pela API; adicionar testes Jest para submissão válida e verificar novamente com `npx nx test api --runInBand`.
 
 ## 3. Formulário Angular
 
