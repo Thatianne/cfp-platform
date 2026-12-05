@@ -79,7 +79,8 @@ input[type="email"] {
 }
 
 input:focus-visible,
-button:focus-visible {
+button:focus-visible,
+.dashboard-link:focus-visible {
   outline: 3px solid #aebeff;
   outline-offset: 2px;
 }
@@ -129,20 +130,37 @@ input[aria-invalid="true"] {
   accent-color: #4a5fc1;
 }
 
-button {
+button,
+.dashboard-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 3rem;
   padding: 0.75rem 1rem;
   border: 0;
   border-radius: 0.6rem;
   background: #4659b8;
   color: #fff;
-  cursor: pointer;
   font: inherit;
   font-weight: 700;
   transition: background-color 120ms ease, transform 120ms ease;
 }
 
+button {
+  cursor: pointer;
+}
+
+.dashboard-link {
+  margin-top: 1.25rem;
+  text-decoration: none;
+}
+
 button:hover:not(:disabled) {
+  background: #34479f;
+  transform: translateY(-1px);
+}
+
+.dashboard-link:hover {
   background: #34479f;
   transform: translateY(-1px);
 }

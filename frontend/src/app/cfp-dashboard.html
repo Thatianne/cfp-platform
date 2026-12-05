@@ -1,0 +1,41 @@
+<main class="dashboard-page">
+  <section class="dashboard-card" aria-labelledby="dashboard-title">
+    <p class="eyebrow">Chamada para palestrantes</p>
+    <h1 id="dashboard-title">Propostas recebidas</h1>
+    <p class="intro">Acompanhe as palestras enviadas para esta chamada.</p>
+
+    @if (loading()) {
+      <p class="feedback" role="status" aria-live="polite">Carregando propostas...</p>
+    } @else if (loadError()) {
+      <p class="feedback error" role="alert">
+        Não foi possível carregar as propostas. Tente novamente mais tarde.
+      </p>
+    } @else if (submissions().length === 0) {
+      <p class="feedback" role="status">Ainda não há propostas submetidas.</p>
+    } @else {
+      <div class="table-scroll" role="region" aria-label="Lista de propostas" tabindex="0">
+        <table>
+          <caption>Propostas de palestra submetidas</caption>
+          <thead>
+            <tr>
+              <th scope="col">Nome</th>
+              <th scope="col">E-mail</th>
+              <th scope="col">Título da palestra</th>
+              <th scope="col">GDE</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (submission of submissions(); track submission.id) {
+              <tr>
+                <td>{{ submission.name }}</td>
+                <td>{{ submission.email }}</td>
+                <td>{{ submission.talkTitle }}</td>
+                <td>{{ submission.isGDE ? 'Sim' : 'Não' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</main>

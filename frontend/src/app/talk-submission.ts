@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
+import { RouterModule } from '@angular/router';
 import { SpeakerDTO } from '@cfp-platform/shared-types';
 
 type SpeakerSubmission = Omit<SpeakerDTO, 'id'>;
@@ -9,6 +10,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 @Component({
   selector: 'app-talk-submission',
   standalone: true,
+  imports: [RouterModule],
   templateUrl: './talk-submission.html',
   styleUrl: './talk-submission.css',
 })

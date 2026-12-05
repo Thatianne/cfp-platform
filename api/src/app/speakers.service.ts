@@ -16,4 +16,8 @@ export class SpeakersService {
     this.speakers.push(speaker);
     return speaker;
   }
+
+  findAll(): SpeakerDTO[] {
+    return [...this.speakers];
+  }
 }
