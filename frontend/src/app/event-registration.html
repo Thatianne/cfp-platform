@@ -1,0 +1,53 @@
+<main class="submission-page">
+  <section class="submission-card" aria-labelledby="event-title">
+    <h1 id="event-title">Cadastro de Local do Evento</h1>
+    <p class="intro">Informe o local e a data do evento.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      @for (field of fields; track field.key) {
+        @let control = form.controls[field.key];
+        @let showError = control.touched && control.invalid;
+        <div class="field">
+          <label [for]="'event-' + field.key">{{ field.label }}</label>
+          @if (field.type === 'number') {
+            <input
+              id="event-capacity"
+              type="number"
+              formControlName="capacity"
+              min="1"
+              step="1"
+              [readOnly]="isSubmitting()"
+              [attr.aria-invalid]="showError ? 'true' : null"
+              aria-describedby="event-error-capacity"
+              required
+            />
+          } @else {
+            <input
+              [id]="'event-' + field.key"
+              [type]="field.type"
+              [formControlName]="field.key"
+              [readOnly]="isSubmitting()"
+              [attr.aria-invalid]="showError ? 'true' : null"
+              [attr.aria-describedby]="'event-error-' + field.key"
+              required
+            />
+          }
+          <p [id]="'event-error-' + field.key" class="field-error" aria-live="polite">
+            @if (showError) { {{ field.error }} }
+          </p>
+        </div>
+      }
+
+      <button type="submit" [disabled]="submitDisabled()">
+        {{ isSubmitting() ? 'Cadastrando...' : 'Cadastrar local' }}
+      </button>
+    </form>
+
+    <p class="feedback success" role="status">
+      @if (saved()) { Local do evento cadastrado com sucesso. }
+    </p>
+    <p class="feedback error" role="alert">
+      @if (submissionError()) { Não foi possível cadastrar o local. Tente novamente. }
+    </p>
+  </section>
+</main>

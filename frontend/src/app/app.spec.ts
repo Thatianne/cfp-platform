@@ -1,21 +1,18 @@
-import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
-import { App } from './app';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { appRoutes } from './app.routes';
 
-describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-      providers: [provideHttpClient()],
-    }).compileComponents();
-  });
+describe('App routes', () => {
+  it('opens the talk submission form from the root URL', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideRouter(appRoutes)],
+    });
 
-  it('should render the talk submission form', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Envie sua proposta de palestra'
+    const harness = await RouterTestingHarness.create('/');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain(
+      'Envie sua proposta de palestra',
     );
   });
 });

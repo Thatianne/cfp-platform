@@ -12,7 +12,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   standalone: true,
   imports: [RouterModule],
   templateUrl: './talk-submission.html',
-  styleUrl: './talk-submission.css',
+  styleUrl: './submission-form.css',
 })
 export class TalkSubmission {
   private readonly http = inject(HttpClient);
