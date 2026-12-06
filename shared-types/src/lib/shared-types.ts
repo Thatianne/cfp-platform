@@ -9,3 +9,10 @@ export interface SpeakerDTO {
 export function sharedTypes(): string {
   return 'shared-types';
 }
+
+export interface EventDTO {
+  name: string;
+  address: string;
+  capacity: number;
+  date: string;
+}
